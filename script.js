@@ -2,93 +2,40 @@
 (() => {
   "use strict";
 
-  const ROOT = "";
+  const ROOT = "/Happy-birthday-Lea-/";
 
   const scenes = [
     {
-      id: "LA VILLA",
-      title: "",
       eyebrow: "DOBRO DOŠLA U TAJNI VRT",
-      duration: 16,
       media: [
-        {
-          type: "image",
-          src: "01_LA_VILLA/kapija.jpg",
-          position: "center",
-          caption: "Svaka velika priča počinje jednim posebnim korakom."
-        },
-        {
-          type: "image",
-          src: "01_LA_VILLA/vila.jpg",
-          position: "center",
-          caption: "Čeka te svet pun lepote i novih mogućnosti."
-        }
+        { src: "kapija.jpg", caption: "Svaka velika priča počinje jednim posebnim korakom." },
+        { src: "vila.jpg", caption: "Čeka te svet pun lepote i novih mogućnosti." }
       ]
     },
     {
-      id: "IL VIALE",
-      title: "",
       eyebrow: "PUT KROZ VRT",
-      duration: 16,
       media: [
-        {
-          type: "video",
-          src: "IL_VIALE/aleja.mp4",
-          caption: "Koračaj hrabro. Najlepši putevi vode ka snovima."
-        },
-        {
-          type: "video",
-          src: "IL_VIALE/put.mp4",
-          caption: "Ne žuri. Uživaj u svakom koraku i svemu što te čeka."
-        }
+        { src: "kapija.jpg", caption: "Koračaj hrabro. Najlepši putevi vode ka snovima." },
+        { src: "terasa.jpg", caption: "Ne žuri. Uživaj u svakom koraku i svemu što te čeka." }
       ]
     },
     {
-      id: "LA FONTANA",
-      title: "",
       eyebrow: "FONTANA ŽELJA",
-      duration: 10,
       media: [
-        {
-          type: "image",
-          src: "_LA_FONTANA/fontana.jpg",
-          position: "center",
-          caption: "Neka svaka tvoja želja pronađe svoj put do ostvarenja."
-        }
+        { src: "fontana.jpg", caption: "Neka svaka tvoja želja pronađe svoj put do ostvarenja." }
       ]
     },
     {
-      id: "IL BELVEDERE",
-      title: "",
       eyebrow: "POGLED U BUDUĆNOST",
-      duration: 10,
       media: [
-        {
-          type: "image",
-          src: "IL_BELVEDERE/terasa.jpg",
-          position: "center",
-          caption: "Pred tobom je čitav svet. Neka svaki zalazak sunca bude početak neke nove čarolije"
-        }
+        { src: "terasa.jpg", caption: "Pred tobom je čitav svet. Neka svaki zalazak sunca bude početak neke nove čarolije." }
       ]
     },
     {
-      id: "IL PADIGLIONE",
-      title: "",
       eyebrow: "JEDNA ŽELJA ZA TEBE",
-      duration: 16,
       media: [
-        {
-          type: "image",
-          src: "_IL_PADIGLIONE/paviljon.jpg",
-          position: "center",
-          caption: "Zastani na trenutak. Jedna posebna želja čeka samo tebe."
-        },
-        {
-          type: "image",
-          src: "_IL_PADIGLIONE/koverta.jpg",
-          position: "center",
-          caption: "A sada otvori ono što je od srca namenjeno tebi."
-        }
+        { src: "paviljon.jpg", caption: "Zastani na trenutak. Jedna posebna želja čeka samo tebe." },
+        { src: "koverta.jpg", caption: "A sada otvori ono što je od srca namenjeno tebi." }
       ]
     }
   ];
@@ -113,7 +60,6 @@
   let mediaIndex = 0;
   let timer = null;
   let paused = false;
-  let currentVideo = null;
   let audio = null;
   let audioStarted = false;
 
@@ -126,137 +72,55 @@
     }
   }
 
-  function clearMedia() {
-    if (!mediaBox) return;
-
-    mediaBox.innerHTML = "";
-    currentVideo = null;
-  }
-
-  function updateProgress() {
-    if (progress) {
-      progress.style.width = "0%";
-    }
-    if (timeLabel) {
-      timeLabel.textContent = "00:00";
-    }
-  }
-
-  function updateCaption(item) {
-    if (sceneLine) {
-      sceneLine.textContent = item.caption || "";
-    }
-
-    if (sceneCopy) {
-      sceneCopy.hidden = !item.caption;
-    }
-  }
-
   function showMedia() {
     clearTimer();
-    clearMedia();
+    mediaBox.innerHTML = "";
 
     const scene = scenes[sceneIndex];
     const item = scene.media[mediaIndex];
 
-    if (!item) {
-      nextScene();
-      return;
-    }
+    if (sceneEyebrow) sceneEyebrow.textContent = scene.eyebrow;
+    if (sceneLine) sceneLine.textContent = item.caption;
+    if (sceneCopy) sceneCopy.hidden = false;
 
-    updateCaption(item);
+    const img = document.createElement("img");
+    img.src = ROOT + item.src;
+    img.alt = "";
+    img.loading = "eager";
+    img.style.objectFit = "cover";
+    img.style.objectPosition = "center";
 
-    const src = ROOT + item.src;
+    img.onerror = () => {
+      console.error("Fotografija nije pronađena:", img.src);
+    };
 
-    if (item.type === "video") {
-      const video = document.createElement("video");
-
-      video.src = src;
-      video.autoplay = true;
-      video.muted = true;
-      video.playsInline = true;
-      video.preload = "auto";
-      video.style.objectPosition = item.position || "center 68%";
-
-      mediaBox.appendChild(video);
-      currentVideo = video;
-
-      video.addEventListener("ended", nextMedia);
-      video.addEventListener("error", () => {
-        timer = setTimeout(nextMedia, FRAME_TIME);
-      });
-
-      video.play().catch(() => {
-        timer = setTimeout(nextMedia, FRAME_TIME);
-      });
-
-      timer = setTimeout(() => {
-        if (currentVideo === video) nextMedia();
-      }, FRAME_TIME);
-
-    } else {
-      const img = document.createElement("img");
-
-      img.src = src;
-      img.alt = "";
-      img.style.objectPosition = item.position || "center";
-
-      mediaBox.appendChild(img);
-
-      timer = setTimeout(nextMedia, FRAME_TIME);
-    }
+    mediaBox.appendChild(img);
 
     if (counter) {
       counter.textContent =
         String(sceneIndex + 1).padStart(2, "0") +
-        " / " +
-        String(scenes.length).padStart(2, "0");
+        " / 05";
     }
+
+    timer = setTimeout(nextMedia, FRAME_TIME);
   }
 
   function nextMedia() {
     if (paused) return;
 
-    clearTimer();
-
     const scene = scenes[sceneIndex];
-
     mediaIndex++;
 
-    if (mediaIndex < scene.media.length) {
-      showMedia();
-    } else {
-      nextScene();
+    if (mediaIndex >= scene.media.length) {
+      sceneIndex++;
+      mediaIndex = 0;
     }
-  }
-
-  function nextScene() {
-    clearTimer();
-
-    sceneIndex++;
 
     if (sceneIndex >= scenes.length) {
       finishFilm();
-      return;
+    } else {
+      showMedia();
     }
-
-    mediaIndex = 0;
-    enterScene();
-  }
-
-  function enterScene() {
-    const scene = scenes[sceneIndex];
-
-    if (sceneEyebrow) {
-      sceneEyebrow.textContent = scene.eyebrow || "";
-    }
-
-    if (sceneTitle) {
-      sceneTitle.textContent = "";
-      sceneTitle.hidden = true;
-    }
-
-    showMedia();
   }
 
   function startMusic() {
@@ -269,21 +133,18 @@
     audio.play().then(() => {
       audioStarted = true;
     }).catch(() => {
-      console.log("Muzika nije pronađena ili nije mogla da se pokrene.");
+      console.log("Muzika nije mogla da se pokrene.");
     });
   }
 
   function finishFilm() {
     clearTimer();
-    clearMedia();
+    mediaBox.innerHTML = "";
 
     if (sceneCopy) sceneCopy.hidden = true;
     if (letterWrap) letterWrap.hidden = false;
-
     if (counter) counter.textContent = "ZA TEBE";
-
     if (progress) progress.style.width = "100%";
-    if (timeLabel) timeLabel.textContent = "00:00";
   }
 
   function startFilm() {
@@ -295,61 +156,34 @@
 
     if (intro) intro.hidden = true;
     if (letterWrap) letterWrap.hidden = true;
-
     if (pauseButton) pauseButton.textContent = "Ⅱ";
 
     startMusic();
-    enterScene();
+    showMedia();
   }
 
   function togglePause() {
-    if (!stage || intro?.hidden !== true) return;
+    if (!intro || !intro.hidden) return;
 
     paused = !paused;
 
     if (paused) {
       clearTimer();
-
-      if (currentVideo) currentVideo.pause();
-
       if (audio) audio.pause();
-
       if (pauseButton) pauseButton.textContent = "▶";
-
     } else {
-      if (currentVideo) {
-        currentVideo.play().catch(() => {});
-      }
-
-      if (audio) {
-        audio.play().catch(() => {});
-      }
-
+      if (audio) audio.play().catch(() => {});
       if (pauseButton) pauseButton.textContent = "Ⅱ";
-
       showMedia();
     }
   }
 
   function restartFilm() {
-    if (letterWrap) letterWrap.hidden = true;
-    if (intro) intro.hidden = true;
-
     startFilm();
   }
 
-  if (startButton) {
-    startButton.addEventListener("click", startFilm);
-  }
-
-  if (pauseButton) {
-    pauseButton.addEventListener("click", togglePause);
-  }
-
-  if (restartButton) {
-    restartButton.addEventListener("click", restartFilm);
-  }
-
-  updateProgress();
+  if (startButton) startButton.addEventListener("click", startFilm);
+  if (pauseButton) pauseButton.addEventListener("click", togglePause);
+  if (restartButton) restartButton.addEventListener("click", restartFilm);
 
 })();
