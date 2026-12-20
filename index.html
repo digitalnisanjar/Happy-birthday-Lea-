@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#29251f">
+  <title>Tajni vrt želja</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="experience" id="experience">
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">TAJNI VRT ŽELJA</div>
+      <div class="topbar-right">
+        <span id="sceneCounter">UVOD</span>
+        <button class="quiet-button" id="soundButton" type="button" aria-label="Uključi ili isključi zvuk" disabled title="Muziku ćemo dodati u sledećem koraku">ZVUK · USKORO</button>
+      </div>
+    </header>
+
+    <section class="stage" aria-live="polite">
+      <div class="scene-media" id="sceneMedia"></div>
+      <div class="scene-shade"></div>
+      <div class="intro" id="intro">
+        <p class="eyebrow">JEDNO MESTO, SAMO ZA TEBE</p>
+        <h1>Tajni vrt<br><em>želja</em></h1>
+        <p class="intro-copy">Postoje mesta na kojima vreme uspori,<br> a svaki trenutak postane čarolija.</p>
+        <button class="start-button" id="startButton" type="button">Započni šetnju <span>→</span></button>
+        <p class="small-note">Najlepše je uz uključen zvuk i ceo ekran.</p>
+      </div>
+
+      <div class="scene-copy" id="sceneCopy" hidden>
+        <p class="eyebrow" id="sceneEyebrow"></p>
+        <h2 id="sceneTitle"></h2>
+        <p class="scene-line" id="sceneLine"></p>
+      </div>
+
+      <div class="letter-wrap" id="letterWrap" hidden>
+        <div class="letter-card">
+          <div class="letter-rule"></div>
+          <p class="letter-kicker">JEDNA ŽELJA ZA TEBE</p>
+          <h2>Draga naša, Lea</h2>
+          <div class="letter-text">
+            <p>Srećan ti 18. rođendan!</p>
+            <p>Želimo ti život ispunjen ljubavlju, zdravljem, srećom i iskrenim osmesima.</p>
+            <p>Želimo ti hrabrost da pratiš svoje snove, slobodu da biraš svoj put i snagu da nikada ne odustaneš od onoga što te čini srećnom.</p>
+            <p>Neka upoznaš svet, doživiš divne trenutke, srećeš dobre ljude i uvek pronađeš razlog za osmeh.</p>
+            <p>Pred tobom je toliko lepih puteva. Neka svaki bude tvoj izbor, a svaki novi dan nova prilika za sreću.</p>
+            <p class="closing">Tvoja bajka tek počinje. <span>♡</span></p>
+            <p>Sa puno ljubavi, tvoje Boce.</p>
+          </div>
+          <div class="letter-rule bottom-rule"></div>
+        </div>
+      </div>
+
+      <div class="controls" id="controls" hidden>
+        <button id="pauseButton" type="button" aria-label="Pauziraj">Ⅱ</button>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span id="timeLabel">00:00</span>
+        <button id="restartButton" type="button" aria-label="Počni ispočetka">↺</button>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
