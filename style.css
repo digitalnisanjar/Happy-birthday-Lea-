@@ -266,6 +266,8 @@ h1 em {
   min-width: 42px;
 }
 
+/* PISMO */
+
 .letter-wrap {
   position: absolute;
   z-index: 5;
@@ -275,6 +277,7 @@ h1 em {
   padding: 76px 20px 74px;
   background: #17150f66;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .letter-card {
@@ -336,6 +339,8 @@ h1 em {
   display: none !important;
 }
 
+/* ANIMACIJE */
+
 @keyframes slow-drift {
   from {
     transform: scale(1.02) translate3d(0,0,0);
@@ -369,9 +374,13 @@ h1 em {
   }
 }
 
+/* TABLET I MOBILNI TELEFON */
+
 @media (max-width: 700px) {
+
   .experience {
     padding: 0;
+    min-height: 100svh;
   }
 
   .stage {
@@ -382,20 +391,47 @@ h1 em {
 
   .topbar {
     inset: 20px 18px auto;
+    font-size: 8px;
+    letter-spacing: .16em;
   }
 
   .topbar-right {
     gap: 10px;
   }
 
+  #sceneCounter {
+    font-size: 8px;
+  }
+
+  .quiet-button {
+    padding: 8px 9px;
+    font-size: 7px;
+  }
+
   .intro,
   .scene-copy {
     left: 25px;
     right: 25px;
+    max-width: none;
   }
 
   .intro {
     top: 48%;
+  }
+
+  h1 {
+    font-size: clamp(58px, 16vw, 88px);
+    line-height: .85;
+    margin: 22px 0;
+  }
+
+  .intro-copy {
+    font-size: clamp(19px, 5.5vw, 24px);
+  }
+
+  .start-button {
+    margin-top: 22px;
+    padding: 14px 17px;
   }
 
   .scene-copy {
@@ -404,6 +440,7 @@ h1 em {
 
   .scene-copy h2 {
     font-size: clamp(36px, 10vw, 54px);
+    line-height: .98;
   }
 
   .scene-line {
@@ -415,22 +452,113 @@ h1 em {
     left: 18px;
     right: 18px;
     bottom: 18px;
+    gap: 10px;
   }
 
   .letter-wrap {
-    padding: 55px 14px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 58px 12px 24px;
+    overflow-y: auto;
   }
 
   .letter-card {
-    padding: 25px 21px;
+    width: 100%;
+    max-width: 520px;
+    max-height: none;
+    overflow: visible;
+    padding: 25px 20px 30px;
+    margin: auto 0;
+  }
+
+  .letter-kicker {
+    font-size: 8px;
+    letter-spacing: .2em;
+    line-height: 1.6;
+    margin: 17px 0 10px;
   }
 
   .letter-card h2 {
-    font-size: 36px;
+    font-size: clamp(30px, 9vw, 38px);
+    line-height: 1.05;
+    margin: 8px 0 18px;
+  }
+
+  .letter-text {
+    font-size: 19px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  .letter-text p {
+    margin-bottom: 15px;
+  }
+
+  .letter-text .closing {
+    font-size: 21px;
+    line-height: 1.4;
+  }
+
+  .letter-rule {
+    margin: 8px 0;
+  }
+}
+
+/* MANJI TELEFONI */
+
+@media (max-width: 380px) {
+
+  .letter-wrap {
+    padding: 48px 9px 16px;
+  }
+
+  .letter-card {
+    padding: 21px 16px 25px;
   }
 
   .letter-text {
     font-size: 18px;
-    line-height: 1.5;
+  }
+
+  .letter-card h2 {
+    font-size: 32px;
+  }
+
+  .topbar {
+    inset: 16px 12px auto;
+  }
+
+  .intro,
+  .scene-copy {
+    left: 19px;
+    right: 19px;
+  }
+}
+
+/* TELEFON U VODORAVNOM POLOZAJU */
+
+@media (max-width: 700px) and (orientation: landscape) {
+
+  .stage {
+    min-height: 420px;
+  }
+
+  .letter-wrap {
+    padding: 12px;
+  }
+
+  .letter-card {
+    max-width: 600px;
+    padding: 20px 28px;
+  }
+
+  .letter-card h2 {
+    font-size: 32px;
+  }
+
+  .letter-text {
+    font-size: 17px;
   }
 }
